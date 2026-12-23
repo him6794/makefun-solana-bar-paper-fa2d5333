@@ -132,7 +132,8 @@ function entrySignal(symbol: string): boolean {
   const rsi = rsiOf(hist);
   const band = bandOf(hist);
   if (rsi === null || band === null) return false;
-  return rsi <= RSI_ENTRY_MAX && hist.closes[hist.closes.length - 1] <= band.lower;
+  const close = hist.closes[hist.closes.length - 1];
+  return rsi <= RSI_ENTRY_MAX && close <= band.lower;
 }
 
 await runBars({
